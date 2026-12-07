@@ -12,11 +12,11 @@ namespace dp::intl {
 
 
 // Locale-independent versions of routines from <cctype>.
-unsigned char toUpper(unsigned char c);
-unsigned char toLower(unsigned char c);
-bool isBlank(unsigned char c);
-bool isAlpha(unsigned char c);
-bool isDigit(unsigned char c);
+char toUpper(char c);
+char toLower(char c);
+bool isBlank(char c);
+bool isAlpha(char c);
+bool isDigit(char c);
 
 
 template<typename Predicate>

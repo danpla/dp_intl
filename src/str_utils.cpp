@@ -7,7 +7,7 @@
 namespace dp::intl {
 
 
-unsigned char toUpper(unsigned char c)
+char toUpper(char c)
 {
     if (c < 'a' || c > 'z')
         return c;
@@ -16,7 +16,7 @@ unsigned char toUpper(unsigned char c)
 }
 
 
-unsigned char toLower(unsigned char c)
+char toLower(char c)
 {
     if (c < 'A' || c > 'Z')
         return c;
@@ -25,19 +25,19 @@ unsigned char toLower(unsigned char c)
 }
 
 
-bool isBlank(unsigned char c)
+bool isBlank(char c)
 {
     return c == ' ' || c == '\t';
 }
 
 
-bool isAlpha(unsigned char c)
+bool isAlpha(char c)
 {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
 }
 
 
-bool isDigit(unsigned char c)
+bool isDigit(char c)
 {
     return c >= '0' && c <= '9';
 }
@@ -46,9 +46,13 @@ bool isDigit(unsigned char c)
 static int cmpIgnoreCase(
     std::string_view a, std::string_view b, std::size_t n)
 {
-    for (std::size_t i{}; i < n; ++i)
-        if (const auto d = toLower(a[i]) - toLower(b[i]); d != 0)
+    for (std::size_t i{}; i < n; ++i) {
+        const auto d =
+            static_cast<unsigned char>(toLower(a[i]))
+            - static_cast<unsigned char>(toLower(b[i]));
+        if (d != 0)
             return d;
+    }
 
     return 0;
 }
